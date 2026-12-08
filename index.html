@@ -1,0 +1,1585 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Wattle Grove Early Learning & Kinder — Community Marketing & Enrolment Hub</title>
+    
+    <!-- Google Fonts: Plus Jakarta Sans & Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Chart.js for Interactive Performance Charts -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+    
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Plus Jakarta Sans"', 'Inter', 'sans-serif'],
+                        body: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        cream: '#F7F5F0',
+                        sand: '#EFECE6',
+                        sandHover: '#E7E2D8',
+                        stoneBorder: '#E2DDD4',
+                        charcoal: '#18181B',
+                        muted: '#57534E',
+                        terracotta: '#C86D51',
+                        sage: '#3D6B58',
+                        ochre: '#B47B2B',
+                        slateBlue: '#3B6998'
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            background-color: #F7F5F0;
+            color: #18181B;
+            font-family: 'Inter', sans-serif;
+            -webkit-font-smoothing: antialiased;
+        }
+        h1, h2, h3, h4, .font-heading {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+        }
+        /* Custom subtle scrollbar */
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #F7F5F0;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #D6D0C4;
+            border-radius: 9999px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #B8B0A2;
+        }
+        /* Print styles for PDF Snapshot Export */
+        @media print {
+            body * {
+                visibility: hidden;
+            }
+            #printable-report-area, #printable-report-area * {
+                visibility: visible;
+            }
+            #printable-report-area {
+                position: absolute;
+                left: 0;
+                top: 0;
+                width: 100%;
+                background: white !important;
+                border: none !important;
+                box-shadow: none !important;
+                padding: 20px !important;
+            }
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col selection:bg-[#E5E0D8] selection:text-[#18181B]">
+
+    <!-- Top Navigation Header -->
+    <header class="sticky top-0 z-30 bg-[#F7F5F0]/95 backdrop-blur-md border-b border-[#E2DDD4]">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between py-4 gap-4">
+                <!-- Brand Identity -->
+                <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 rounded-xl bg-[#3D6B58] text-[#FAF8F5] flex items-center justify-center shadow-sm">
+                        <i data-lucide="sprout" class="w-5 h-5"></i>
+                    </div>
+                    <div>
+                        <div class="flex items-center gap-2">
+                            <h1 class="text-lg font-bold tracking-tight text-[#18181B]">Wattle Grove Early Learning & Kinder</h1>
+                            <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-medium bg-[#3D6B58]/15 text-[#3D6B58]">
+                                <span class="w-1.5 h-1.5 rounded-full bg-[#3D6B58] animate-pulse"></span> Live Sync
+                            </span>
+                        </div>
+                        <p class="text-xs text-[#57534E]">Early Childhood Education & Care • Community Marketing & Enrolment Hub</p>
+                    </div>
+                </div>
+
+                <!-- Primary Module Switcher -->
+                <nav class="flex items-center bg-[#EFECE6] p-1 rounded-xl border border-[#E2DDD4] self-start sm:self-auto overflow-x-auto max-w-full">
+                    <button onclick="switchTab('overview')" id="tab-overview" class="nav-tab flex items-center gap-2 px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold transition-all bg-[#18181B] text-[#FAF8F5] shadow-sm whitespace-nowrap">
+                        <i data-lucide="layout-dashboard" class="w-4 h-4"></i>
+                        <span>Performance Monitor</span>
+                    </button>
+                    <button onclick="switchTab('calendar')" id="tab-calendar" class="nav-tab flex items-center gap-2 px-3.5 py-2 rounded-lg text-xs sm:text-sm font-medium text-[#57534E] hover:text-[#18181B] transition-all whitespace-nowrap">
+                        <i data-lucide="calendar-days" class="w-4 h-4"></i>
+                        <span>Social Media & Calendar</span>
+                    </button>
+                    <button onclick="switchTab('reports')" id="tab-reports" class="nav-tab flex items-center gap-2 px-3.5 py-2 rounded-lg text-xs sm:text-sm font-medium text-[#57534E] hover:text-[#18181B] transition-all whitespace-nowrap">
+                        <i data-lucide="file-text" class="w-4 h-4"></i>
+                        <span>Reporting & Sync</span>
+                    </button>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content Container -->
+    <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8">
+
+        <!-- ===================================================================== -->
+        <!-- MODULE 1: OVERVIEW & LIVE PERFORMANCE MONITOR                          -->
+        <!-- ===================================================================== -->
+        <section id="view-overview" class="space-y-6">
+            
+            <!-- Sub-Header & Global Controls -->
+            <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 bg-[#EFECE6] p-5 rounded-2xl border border-[#E2DDD4]">
+                <div>
+                    <h2 class="text-xl font-bold text-[#18181B]">Centre Campaign & Social Performance</h2>
+                    <p class="text-sm text-[#57534E] mt-0.5">Live telemetry across Facebook, Instagram, and local family enrolment ads ($ AUD).</p>
+                </div>
+                <div class="flex flex-wrap items-center gap-2.5">
+                    <!-- Period Selector -->
+                    <div class="inline-flex rounded-xl bg-[#FFFFFF] p-1 border border-[#E2DDD4]">
+                        <button onclick="setPeriod('week')" id="period-week" class="period-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-[#18181B] text-[#FAF8F5] transition">This Week</button>
+                        <button onclick="setPeriod('month')" id="period-month" class="period-btn px-3 py-1.5 rounded-lg text-xs font-medium text-[#57534E] hover:text-[#18181B] transition">This Month</button>
+                        <button onclick="setPeriod('q4')" id="period-q4" class="period-btn px-3 py-1.5 rounded-lg text-xs font-medium text-[#57534E] hover:text-[#18181B] transition">Term 4 Campaign</button>
+                    </div>
+                    <!-- Log Metric Button -->
+                    <button onclick="openMetricModal()" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[#3D6B58] hover:bg-[#315747] text-[#FAF8F5] text-xs sm:text-sm font-semibold transition shadow-sm cursor-pointer">
+                        <i data-lucide="plus" class="w-4 h-4"></i>
+                        <span>Log Campaign / Post</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- 4 KPI Summary Cards -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                <!-- KPI 1: Total Reach -->
+                <div class="bg-[#EFECE6] p-5 rounded-2xl border border-[#E2DDD4] flex flex-col justify-between transition hover:border-[#C9C2B6]">
+                    <div class="flex items-center justify-between">
+                        <span class="text-xs font-semibold uppercase tracking-wider text-[#57534E]">Local Family Reach</span>
+                        <div class="w-8 h-8 rounded-lg bg-[#FFFFFF] border border-[#E2DDD4] flex items-center justify-center text-[#18181B]">
+                            <i data-lucide="eye" class="w-4 h-4"></i>
+                        </div>
+                    </div>
+                    <div class="mt-4">
+                        <div class="flex items-baseline gap-2">
+                            <span id="kpi-reach" class="text-2xl sm:text-3xl font-bold text-[#18181B]">42,650</span>
+                            <span id="kpi-reach-badge" class="text-xs font-semibold px-2 py-0.5 rounded-full bg-[#3D6B58]/15 text-[#3D6B58]">+16.4%</span>
+                        </div>
+                        <p id="kpi-reach-sub" class="text-xs text-[#57534E] mt-1.5">24.8k Instagram • 17.8k Facebook</p>
+                    </div>
+                </div>
+
+                <!-- KPI 2: Engagement Rate -->
+                <div class="bg-[#EFECE6] p-5 rounded-2xl border border-[#E2DDD4] flex flex-col justify-between transition hover:border-[#C9C2B6]">
+                    <div class="flex items-center justify-between">
+                        <span class="text-xs font-semibold uppercase tracking-wider text-[#57534E]">Parent Engagement</span>
+                        <div class="w-8 h-8 rounded-lg bg-[#FFFFFF] border border-[#E2DDD4] flex items-center justify-center text-[#C86D51]">
+                            <i data-lucide="heart" class="w-4 h-4"></i>
+                        </div>
+                    </div>
+                    <div class="mt-4">
+                        <div class="flex items-baseline gap-2">
+                            <span id="kpi-engagement" class="text-2xl sm:text-3xl font-bold text-[#18181B]">6.8%</span>
+                            <span id="kpi-eng-badge" class="text-xs font-semibold px-2 py-0.5 rounded-full bg-[#3D6B58]/15 text-[#3D6B58]">+1.3%</span>
+                        </div>
+                        <p id="kpi-eng-sub" class="text-xs text-[#57534E] mt-1.5">2,900 saves, shares & parent comments</p>
+                    </div>
+                </div>
+
+                <!-- KPI 3: Paid Ad Spend & ROAS -->
+                <div class="bg-[#EFECE6] p-5 rounded-2xl border border-[#E2DDD4] flex flex-col justify-between transition hover:border-[#C9C2B6]">
+                    <div class="flex items-center justify-between">
+                        <span class="text-xs font-semibold uppercase tracking-wider text-[#57534E]">Meta Ad Spend (AUD)</span>
+                        <div class="w-8 h-8 rounded-lg bg-[#FFFFFF] border border-[#E2DDD4] flex items-center justify-center text-[#B47B2B]">
+                            <i data-lucide="megaphone" class="w-4 h-4"></i>
+                        </div>
+                    </div>
+                    <div class="mt-4">
+                        <div class="flex items-baseline gap-2">
+                            <span id="kpi-spend" class="text-2xl sm:text-3xl font-bold text-[#18181B]">$580 AUD</span>
+                            <span id="kpi-roas" class="text-xs font-semibold px-2 py-0.5 rounded-full bg-[#B47B2B]/15 text-[#B47B2B]">4.6x Tour Value</span>
+                        </div>
+                        <p id="kpi-spend-sub" class="text-xs text-[#57534E] mt-1.5">3 active local Kinder & Nursery ads</p>
+                    </div>
+                </div>
+
+                <!-- KPI 4: Enrolment Enquiries & Tours -->
+                <div class="bg-[#EFECE6] p-5 rounded-2xl border border-[#E2DDD4] flex flex-col justify-between transition hover:border-[#C9C2B6]">
+                    <div class="flex items-center justify-between">
+                        <span class="text-xs font-semibold uppercase tracking-wider text-[#57534E]">Enrolment Enquiries</span>
+                        <div class="w-8 h-8 rounded-lg bg-[#FFFFFF] border border-[#E2DDD4] flex items-center justify-center text-[#3D6B58]">
+                            <i data-lucide="calendar-check" class="w-4 h-4"></i>
+                        </div>
+                    </div>
+                    <div class="mt-4">
+                        <div class="flex items-baseline gap-2">
+                            <span id="kpi-enquiries" class="text-2xl sm:text-3xl font-bold text-[#18181B]">52</span>
+                            <span id="kpi-enq-cpe" class="text-xs font-semibold px-2 py-0.5 rounded-full bg-[#3D6B58]/15 text-[#3D6B58]">$11.15 AUD / Enq</span>
+                        </div>
+                        <p id="kpi-enq-sub" class="text-xs text-[#57534E] mt-1.5">29 Centre Tours • 15 CCS Forms • 8 Calls</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Charts Grid -->
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                <!-- Chart 1: Organic Content & Engagement -->
+                <div class="bg-[#EFECE6] p-6 rounded-2xl border border-[#E2DDD4]">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
+                        <div>
+                            <h3 class="text-base font-bold text-[#18181B]">Local Parent Reach & Content Engagement</h3>
+                            <p class="text-xs text-[#57534E]">Facebook vs. Instagram reach across nearby suburbs</p>
+                        </div>
+                        <div class="flex items-center gap-3 text-xs font-medium">
+                            <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-[#3D6B58]"></span> Instagram</span>
+                            <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-[#C86D51]"></span> Facebook</span>
+                        </div>
+                    </div>
+                    <div class="relative h-64 w-full">
+                        <canvas id="engagementChart"></canvas>
+                    </div>
+                </div>
+
+                <!-- Chart 2: Paid Advertising & Enquiry Funnel -->
+                <div class="bg-[#EFECE6] p-6 rounded-2xl border border-[#E2DDD4]">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
+                        <div>
+                            <h3 class="text-base font-bold text-[#18181B]">Advertising Results & Tour Enquiries</h3>
+                            <p class="text-xs text-[#57534E]">Meta ad spend ($ AUD) vs. qualified enrolment enquiries</p>
+                        </div>
+                        <div class="flex items-center gap-3 text-xs font-medium">
+                            <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-[#3D6B58]"></span> Enrolment Enquiries</span>
+                            <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-[#B47B2B]"></span> Ad Spend ($ AUD)</span>
+                        </div>
+                    </div>
+                    <div class="relative h-64 w-full">
+                        <canvas id="adsFunnelChart"></canvas>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Campaign & Post Performance Table -->
+            <div class="bg-[#EFECE6] rounded-2xl border border-[#E2DDD4] overflow-hidden">
+                <div class="p-5 sm:p-6 border-b border-[#E2DDD4] flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                    <div>
+                        <h3 class="text-base font-bold text-[#18181B]">Centre Campaign & Content Performance Log</h3>
+                        <p class="text-xs text-[#57534E] mt-0.5">Granular breakdown of ECEC organic posts, Stay & Play events, and Meta enrolment ads</p>
+                    </div>
+                    <!-- Platform Filter -->
+                    <div class="flex items-center gap-1.5 bg-[#FFFFFF] p-1 rounded-xl border border-[#E2DDD4] self-start sm:self-auto">
+                        <button onclick="filterCampaigns('all')" id="filter-all" class="camp-filter px-3 py-1.5 rounded-lg text-xs font-semibold bg-[#18181B] text-[#FAF8F5] transition">All Channels</button>
+                        <button onclick="filterCampaigns('Instagram')" id="filter-Instagram" class="camp-filter px-3 py-1.5 rounded-lg text-xs font-medium text-[#57534E] hover:text-[#18181B] transition">Instagram</button>
+                        <button onclick="filterCampaigns('Facebook')" id="filter-Facebook" class="camp-filter px-3 py-1.5 rounded-lg text-xs font-medium text-[#57534E] hover:text-[#18181B] transition">Facebook</button>
+                    </div>
+                </div>
+
+                <div class="overflow-x-auto">
+                    <table class="w-full text-left border-collapse">
+                        <thead>
+                            <tr class="border-b border-[#E2DDD4] bg-[#FFFFFF]/70 text-[11px] font-semibold uppercase tracking-wider text-[#57534E]">
+                                <th class="py-3.5 px-5">Campaign / Post Title</th>
+                                <th class="py-3.5 px-4">Platform</th>
+                                <th class="py-3.5 px-4">Type</th>
+                                <th class="py-3.5 px-4 text-right">Reach</th>
+                                <th class="py-3.5 px-4 text-right">Engagement</th>
+                                <th class="py-3.5 px-4 text-right">Ad Spend (AUD)</th>
+                                <th class="py-3.5 px-4 text-right">Tours / Enquiries</th>
+                                <th class="py-3.5 px-5 text-right">Status</th>
+                            </tr>
+                        </thead>
+                        <tbody id="campaigns-table-body" class="divide-y divide-[#E2DDD4] text-sm">
+                            <!-- Populated dynamically via JS -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===================================================================== -->
+        <!-- MODULE 2: SOCIAL MEDIA & CALENDAR                                     -->
+        <!-- ===================================================================== -->
+        <section id="view-calendar" class="hidden space-y-6">
+            
+            <!-- Feature Banner matching uploaded card aesthetic -->
+            <div class="bg-[#EFECE6] p-6 sm:p-7 rounded-2xl border border-[#E2DDD4] flex flex-col md:flex-row md:items-center justify-between gap-4">
+                <div class="max-w-2xl">
+                    <div class="inline-flex items-center gap-2 px-2.5 py-1 rounded-full bg-[#FFFFFF] border border-[#E2DDD4] text-xs font-medium text-[#57534E] mb-2.5">
+                        <i data-lucide="calendar-heart" class="w-3.5 h-3.5 text-[#C86D51]"></i>
+                        <span>Australian ECEC Content Hub</span>
+                    </div>
+                    <h2 class="text-xl sm:text-2xl font-bold text-[#18181B]">Social Media & Calendar</h2>
+                    <p class="text-sm sm:text-base text-[#57534E] mt-1">Consistent Facebook and Instagram scheduling for local families.</p>
+                </div>
+                <div class="flex flex-wrap items-center gap-2.5">
+                    <div class="inline-flex rounded-xl bg-[#FFFFFF] p-1 border border-[#E2DDD4]">
+                        <button onclick="setCalendarView('grid')" id="cal-view-grid" class="cal-view-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-[#18181B] text-[#FAF8F5] transition">Calendar Grid</button>
+                        <button onclick="setCalendarView('list')" id="cal-view-list" class="cal-view-btn px-3 py-1.5 rounded-lg text-xs font-medium text-[#57534E] hover:text-[#18181B] transition">Queue List</button>
+                    </div>
+                    <button onclick="openPostModal()" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[#3D6B58] hover:bg-[#315747] text-[#FAF8F5] text-xs sm:text-sm font-semibold transition shadow-sm cursor-pointer">
+                        <i data-lucide="calendar-plus" class="w-4 h-4"></i>
+                        <span>Schedule Family Post</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Content Pillar Summary Strip -->
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+                <div class="bg-[#EFECE6] px-4 py-3.5 rounded-xl border border-[#E2DDD4] flex items-center justify-between">
+                    <div>
+                        <p class="text-xs text-[#57534E]">Scheduled This Fortnight</p>
+                        <p id="cal-stat-scheduled" class="text-lg font-bold text-[#18181B] mt-0.5">5 Posts</p>
+                    </div>
+                    <span class="w-2.5 h-2.5 rounded-full bg-[#B47B2B]"></span>
+                </div>
+                <div class="bg-[#EFECE6] px-4 py-3.5 rounded-xl border border-[#E2DDD4] flex items-center justify-between">
+                    <div>
+                        <p class="text-xs text-[#57534E]">Published Live</p>
+                        <p id="cal-stat-published" class="text-lg font-bold text-[#18181B] mt-0.5">2 Posts</p>
+                    </div>
+                    <span class="w-2.5 h-2.5 rounded-full bg-[#3D6B58]"></span>
+                </div>
+                <div class="bg-[#EFECE6] px-4 py-3.5 rounded-xl border border-[#E2DDD4] flex items-center justify-between">
+                    <div>
+                        <p class="text-xs text-[#57534E]">Instagram Focus</p>
+                        <p id="cal-stat-ig" class="text-lg font-bold text-[#18181B] mt-0.5">Bush Kinder & EYLF Reels</p>
+                    </div>
+                    <i data-lucide="instagram" class="w-4 h-4 text-[#C86D51]"></i>
+                </div>
+                <div class="bg-[#EFECE6] px-4 py-3.5 rounded-xl border border-[#E2DDD4] flex items-center justify-between">
+                    <div>
+                        <p class="text-xs text-[#57534E]">Facebook Focus</p>
+                        <p id="cal-stat-fb" class="text-lg font-bold text-[#18181B] mt-0.5">Open Days & CCS Guides</p>
+                    </div>
+                    <i data-lucide="facebook" class="w-4 h-4 text-[#3B6998]"></i>
+                </div>
+            </div>
+
+            <!-- Calendar Grid View (7-Day / 2-Week Local Family Schedule) -->
+            <div id="calendar-grid-container" class="bg-[#EFECE6] p-5 sm:p-6 rounded-2xl border border-[#E2DDD4]">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-5">
+                    <div class="flex items-center gap-3">
+                        <h3 class="text-base font-bold text-[#18181B]">December 2026 — Local Family Content Schedule</h3>
+                        <span class="text-xs px-2.5 py-0.5 rounded-full bg-[#FFFFFF] border border-[#E2DDD4] text-[#57534E]">Click any post to edit or publish</span>
+                    </div>
+                    <div class="flex items-center gap-3 text-xs text-[#57534E]">
+                        <span class="flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-[#3D6B58]"></span> Published</span>
+                        <span class="flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-[#B47B2B]"></span> Scheduled</span>
+                        <span class="flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-[#78716C]"></span> Draft</span>
+                    </div>
+                </div>
+
+                <!-- Days of Week Header -->
+                <div class="grid grid-cols-7 gap-2 mb-2 text-center text-xs font-semibold text-[#57534E] uppercase tracking-wider">
+                    <div>Mon</div>
+                    <div>Tue</div>
+                    <div>Wed</div>
+                    <div>Thu</div>
+                    <div>Fri</div>
+                    <div>Sat</div>
+                    <div>Sun</div>
+                </div>
+
+                <!-- 14-Day Interactive Calendar Grid -->
+                <div id="calendar-days-grid" class="grid grid-cols-1 sm:grid-cols-7 gap-2.5">
+                    <!-- Populated via JS -->
+                </div>
+            </div>
+
+            <!-- Calendar List / Queue View -->
+            <div id="calendar-list-container" class="hidden bg-[#F2EFE9] rounded-2xl border border-[#E5E0D8] overflow-hidden">
+                <div class="p-5 border-b border-[#E5E0D8]">
+                    <h3 class="text-base font-bold text-[#18181B]">Upcoming & Recent Content Queue</h3>
+                </div>
+                <div id="calendar-list-items" class="divide-y divide-[#E5E0D8]">
+                    <!-- Populated via JS -->
+                </div>
+            </div>
+        </section>
+
+        <!-- ===================================================================== -->
+        <!-- MODULE 3: REPORTING & MANAGEMENT SYNC                                 -->
+        <!-- ===================================================================== -->
+        <section id="view-reports" class="hidden space-y-6">
+            
+            <!-- Feature Banner matching uploaded card aesthetic -->
+            <div class="bg-[#F2EFE9] p-6 sm:p-7 rounded-2xl border border-[#E5E0D8] flex flex-col md:flex-row md:items-center justify-between gap-4">
+                <div class="max-w-2xl">
+                    <div class="inline-flex items-center gap-2 px-2.5 py-1 rounded-full bg-[#FFFFFF] border border-[#E2DDD4] text-xs font-medium text-[#57534E] mb-2.5">
+                        <i data-lucide="send" class="w-3.5 h-3.5 text-[#3D6B58]"></i>
+                        <span>Centre Director & Operations Digest</span>
+                    </div>
+                    <h2 class="text-xl sm:text-2xl font-bold text-[#18181B]">Reporting & Management Sync</h2>
+                    <p class="text-sm sm:text-base text-[#57534E] mt-1">Clear performance snapshots via email and Microsoft Teams.</p>
+                </div>
+                <div class="flex flex-wrap items-center gap-2.5">
+                    <button onclick="generateReportSnapshot(true)" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[#FFFFFF] hover:bg-[#E7E2D8] text-[#18181B] border border-[#E2DDD4] text-xs sm:text-sm font-semibold transition cursor-pointer">
+                        <i data-lucide="refresh-cw" class="w-4 h-4"></i>
+                        <span>Sync Latest Metrics</span>
+                    </button>
+                    <button onclick="window.print()" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[#18181B] hover:bg-[#27272A] text-[#FAF8F5] text-xs sm:text-sm font-semibold transition shadow-sm cursor-pointer">
+                        <i data-lucide="printer" class="w-4 h-4"></i>
+                        <span>Print / Save PDF</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Two-Column Report Studio -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+                
+                <!-- Left Column: Report Controls & Customization (4 cols) -->
+                <div class="lg:col-span-4 space-y-5">
+                    <div class="bg-[#EFECE6] p-5 rounded-2xl border border-[#E2DDD4] space-y-5">
+                        <div>
+                            <h3 class="text-sm font-bold text-[#18181B] uppercase tracking-wider">1. Delivery Channel Format</h3>
+                            <p class="text-xs text-[#57534E] mt-1">Tailor layout for Centre Director inbox or Teams channel</p>
+                            <div class="grid grid-cols-2 gap-2 mt-3">
+                                <button onclick="setReportFormat('email')" id="fmt-email" class="fmt-btn flex items-center justify-center gap-2 py-2.5 px-3 rounded-xl text-xs font-semibold bg-[#18181B] text-[#FAF8F5] transition cursor-pointer">
+                                    <i data-lucide="mail" class="w-4 h-4"></i>
+                                    <span>Email Snapshot</span>
+                                </button>
+                                <button onclick="setReportFormat('teams')" id="fmt-teams" class="fmt-btn flex items-center justify-center gap-2 py-2.5 px-3 rounded-xl text-xs font-medium bg-[#FFFFFF] text-[#57534E] border border-[#E2DDD4] hover:text-[#18181B] transition cursor-pointer">
+                                    <i data-lucide="users" class="w-4 h-4"></i>
+                                    <span>Microsoft Teams</span>
+                                </button>
+                            </div>
+                        </div>
+
+                        <hr class="border-[#E2DDD4]">
+
+                        <div>
+                            <h3 class="text-sm font-bold text-[#18181B] uppercase tracking-wider">2. Outline Sections</h3>
+                            <p class="text-xs text-[#57534E] mt-1">Toggle sections included in your automated snapshot</p>
+                            <div class="space-y-2.5 mt-3">
+                                <label class="flex items-center justify-between p-2.5 rounded-xl bg-[#FFFFFF] border border-[#E2DDD4] cursor-pointer">
+                                    <span class="text-xs font-medium text-[#18181B]">Content Performance</span>
+                                    <input type="checkbox" id="chk-content" checked onchange="generateReportSnapshot()" class="accent-[#3D6B58] w-4 h-4 rounded">
+                                </label>
+                                <label class="flex items-center justify-between p-2.5 rounded-xl bg-[#FFFFFF] border border-[#E2DDD4] cursor-pointer">
+                                    <span class="text-xs font-medium text-[#18181B]">Audience Engagement</span>
+                                    <input type="checkbox" id="chk-engagement" checked onchange="generateReportSnapshot()" class="accent-[#3D6B58] w-4 h-4 rounded">
+                                </label>
+                                <label class="flex items-center justify-between p-2.5 rounded-xl bg-[#FFFFFF] border border-[#E2DDD4] cursor-pointer">
+                                    <span class="text-xs font-medium text-[#18181B]">Advertising Results ($ AUD)</span>
+                                    <input type="checkbox" id="chk-ads" checked onchange="generateReportSnapshot()" class="accent-[#3D6B58] w-4 h-4 rounded">
+                                </label>
+                                <label class="flex items-center justify-between p-2.5 rounded-xl bg-[#FFFFFF] border border-[#E2DDD4] cursor-pointer">
+                                    <span class="text-xs font-medium text-[#18181B]">Enrolment & Tour Generation</span>
+                                    <input type="checkbox" id="chk-enquiries" checked onchange="generateReportSnapshot()" class="accent-[#3D6B58] w-4 h-4 rounded">
+                                </label>
+                                <label class="flex items-center justify-between p-2.5 rounded-xl bg-[#FFFFFF] border border-[#E2DDD4] cursor-pointer">
+                                    <span class="text-xs font-medium text-[#18181B]">Upcoming Calendar Focus</span>
+                                    <input type="checkbox" id="chk-calendar" checked onchange="generateReportSnapshot()" class="accent-[#3D6B58] w-4 h-4 rounded">
+                                </label>
+                            </div>
+                        </div>
+
+                        <hr class="border-[#E2DDD4]">
+
+                        <div>
+                            <label for="manager-note" class="block text-sm font-bold text-[#18181B] uppercase tracking-wider">3. Centre Director & Ops Note</label>
+                            <textarea id="manager-note" rows="3" oninput="generateReportSnapshot()" placeholder="Add a quick note for the Centre Director or Operations Manager..." class="mt-2 w-full rounded-xl bg-[#FFFFFF] border border-[#E2DDD4] p-3 text-xs text-[#18181B] placeholder-[#78716C] focus:outline-none focus:border-[#3D6B58]">2027 Funded 4-Year-Old Kinder lead ad drove 22 private centre tour bookings this week. Recommending +$150 AUD boost ahead of Saturday's Stay & Play Open Day.</textarea>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Column: Live Report Preview & One-Click Export (8 cols) -->
+                <div class="lg:col-span-8 space-y-4">
+                    <div id="printable-report-area" class="bg-[#F2EFE9] rounded-2xl border border-[#E5E0D8] overflow-hidden shadow-sm">
+                        <!-- Top Action Bar -->
+                        <div class="px-5 py-4 bg-[#FAF8F5] border-b border-[#E5E0D8] flex flex-wrap items-center justify-between gap-3">
+                            <div class="flex items-center gap-2">
+                                <span id="preview-badge-icon" class="w-7 h-7 rounded-lg bg-[#18181B] text-[#FAF8F5] flex items-center justify-center">
+                                    <i data-lucide="mail" class="w-3.5 h-3.5"></i>
+                                </span>
+                                <div>
+                                    <h4 id="preview-header-title" class="text-sm font-bold text-[#18181B]">Email Performance Snapshot Preview</h4>
+                                    <p class="text-[11px] text-[#57534E]">Auto-compiled from live dashboard & calendar data</p>
+                                </div>
+                            </div>
+
+                            <div class="flex items-center gap-2">
+                                <button onclick="copyReportText('email')" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#F2EFE9] hover:bg-[#E5E0D8] text-[#18181B] border border-[#E5E0D8] text-xs font-semibold transition cursor-pointer">
+                                    <i data-lucide="copy" class="w-3.5 h-3.5"></i>
+                                    <span>Copy for Email</span>
+                                </button>
+                                <button onclick="copyReportText('teams')" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#18181B] hover:bg-[#27272A] text-[#FAF8F5] text-xs font-semibold transition cursor-pointer">
+                                    <i data-lucide="share-2" class="w-3.5 h-3.5"></i>
+                                    <span>Copy for Teams</span>
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Rendered Executive Snapshot Document -->
+                        <div id="report-preview-body" class="p-6 sm:p-8 bg-[#FAF8F5] m-4 sm:m-5 rounded-xl border border-[#E5E0D8] space-y-5 text-sm leading-relaxed text-[#18181B]">
+                            <!-- Dynamically populated by generateReportSnapshot() -->
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="border-t border-[#E2DDD4] bg-[#F7F5F0] py-5 mt-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-[#57534E]">
+            <p>Wattle Grove Early Learning & Kinder — Australian ECEC Community Marketing, Social Calendar & Enrolment Hub</p>
+            <p id="last-synced-timestamp">Synced live • Ready for Centre Director Email & Microsoft Teams export</p>
+        </div>
+    </footer>
+
+    <!-- ===================================================================== -->
+    <!-- MODAL 1: LOG CAMPAIGN / POST METRIC                                   -->
+    <!-- ===================================================================== -->
+    <div id="metric-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-[#18181B]/40 backdrop-blur-xs p-4">
+        <div class="bg-[#F7F5F0] border border-[#E2DDD4] rounded-2xl max-w-lg w-full p-6 shadow-xl space-y-5">
+            <div class="flex items-center justify-between border-b border-[#E2DDD4] pb-3">
+                <div>
+                    <h3 class="text-lg font-bold text-[#18181B]">Log Centre Campaign or Post Performance</h3>
+                    <p class="text-xs text-[#57534E]">Dashboard KPIs, charts, and management reports update immediately.</p>
+                </div>
+                <button onclick="closeMetricModal()" class="p-1.5 rounded-lg text-[#57534E] hover:bg-[#EFECE6] hover:text-[#18181B]">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+
+            <form id="metric-form" onsubmit="handleAddCampaignMetric(event)" class="space-y-4">
+                <div>
+                    <label class="block text-xs font-semibold text-[#18181B] mb-1">Campaign or Post Title</label>
+                    <input type="text" id="m-title" required placeholder="e.g., 2027 Nursery & Toddler Room Tour Open Morning" class="w-full rounded-xl bg-[#FFFFFF] border border-[#E2DDD4] px-3.5 py-2.5 text-sm text-[#18181B] focus:outline-none focus:border-[#3D6B58]">
+                </div>
+
+                <div class="grid grid-cols-2 gap-3">
+                    <div>
+                        <label class="block text-xs font-semibold text-[#18181B] mb-1">Platform</label>
+                        <select id="m-platform" class="w-full rounded-xl bg-[#FFFFFF] border border-[#E2DDD4] px-3.5 py-2.5 text-sm text-[#18181B] focus:outline-none focus:border-[#3D6B58]">
+                            <option value="Instagram">Instagram</option>
+                            <option value="Facebook">Facebook</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-[#18181B] mb-1">Campaign Type</label>
+                        <select id="m-type" class="w-full rounded-xl bg-[#FFFFFF] border border-[#E2DDD4] px-3.5 py-2.5 text-sm text-[#18181B] focus:outline-none focus:border-[#3D6B58]">
+                            <option value="Meta Lead Ad">Meta Lead Ad</option>
+                            <option value="Organic Post">Organic Post</option>
+                            <option value="Boosted Event">Boosted Event</option>
+                            <option value="EYLF Reel">EYLF Reel</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+                    <div>
+                        <label class="block text-xs font-semibold text-[#18181B] mb-1">Reach</label>
+                        <input type="number" id="m-reach" required min="1" value="6200" class="w-full rounded-xl bg-[#FFFFFF] border border-[#E2DDD4] px-3 py-2 text-sm text-[#18181B]">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-[#18181B] mb-1">Engagements</label>
+                        <input type="number" id="m-engagements" required min="0" value="410" class="w-full rounded-xl bg-[#FFFFFF] border border-[#E2DDD4] px-3 py-2 text-sm text-[#18181B]">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-[#18181B] mb-1">Spend ($ AUD)</label>
+                        <input type="number" id="m-spend" required min="0" step="1" value="110" class="w-full rounded-xl bg-[#FFFFFF] border border-[#E2DDD4] px-3 py-2 text-sm text-[#18181B]">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-[#18181B] mb-1">Tours / Enq.</label>
+                        <input type="number" id="m-enquiries" required min="0" value="12" class="w-full rounded-xl bg-[#FFFFFF] border border-[#E2DDD4] px-3 py-2 text-sm text-[#18181B]">
+                    </div>
+                </div>
+
+                <div class="flex items-center justify-end gap-2.5 pt-3 border-t border-[#E2DDD4]">
+                    <button type="button" onclick="closeMetricModal()" class="px-4 py-2 rounded-xl text-xs font-semibold text-[#57534E] hover:bg-[#EFECE6]">Cancel</button>
+                    <button type="submit" class="px-5 py-2.5 rounded-xl bg-[#3D6B58] text-[#FAF8F5] text-xs font-semibold hover:bg-[#315747] shadow-sm cursor-pointer">Save & Update Live Data</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- MODAL 2: SCHEDULE / EDIT SOCIAL MEDIA POST                            -->
+    <!-- ===================================================================== -->
+    <div id="post-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-[#18181B]/40 backdrop-blur-xs p-4">
+        <div class="bg-[#F7F5F0] border border-[#E2DDD4] rounded-2xl max-w-lg w-full p-6 shadow-xl space-y-5">
+            <div class="flex items-center justify-between border-b border-[#E2DDD4] pb-3">
+                <div>
+                    <h3 id="post-modal-title" class="text-lg font-bold text-[#18181B]">Schedule Local Family Post</h3>
+                    <p class="text-xs text-[#57534E]">Plan consistent Facebook & Instagram content for local families.</p>
+                </div>
+                <button onclick="closePostModal()" class="p-1.5 rounded-lg text-[#57534E] hover:bg-[#EFECE6] hover:text-[#18181B]">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+
+            <form id="post-form" onsubmit="handleSaveCalendarPost(event)" class="space-y-4">
+                <input type="hidden" id="p-id">
+                <div class="grid grid-cols-2 gap-3">
+                    <div>
+                        <label class="block text-xs font-semibold text-[#18181B] mb-1">Publish Date (Dec 2026)</label>
+                        <select id="p-day" class="w-full rounded-xl bg-[#FFFFFF] border border-[#E2DDD4] px-3.5 py-2.5 text-sm text-[#18181B]">
+                            <option value="1">Mon, Dec 7</option>
+                            <option value="2">Tue, Dec 8</option>
+                            <option value="3">Wed, Dec 9</option>
+                            <option value="4">Thu, Dec 10</option>
+                            <option value="5">Fri, Dec 11</option>
+                            <option value="6">Sat, Dec 12</option>
+                            <option value="7">Sun, Dec 13</option>
+                            <option value="8">Mon, Dec 14</option>
+                            <option value="9">Tue, Dec 15</option>
+                            <option value="10">Wed, Dec 16</option>
+                            <option value="11">Thu, Dec 17</option>
+                            <option value="12">Fri, Dec 18</option>
+                            <option value="13">Sat, Dec 19</option>
+                            <option value="14">Sun, Dec 20</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-[#18181B] mb-1">Platform</label>
+                        <select id="p-platform" class="w-full rounded-xl bg-[#FFFFFF] border border-[#E2DDD4] px-3.5 py-2.5 text-sm text-[#18181B]">
+                            <option value="Instagram & Facebook">Instagram & Facebook</option>
+                            <option value="Instagram">Instagram Only</option>
+                            <option value="Facebook">Facebook Only</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-2 gap-3">
+                    <div>
+                        <label class="block text-xs font-semibold text-[#18181B] mb-1">ECEC Content Pillar</label>
+                        <select id="p-pillar" class="w-full rounded-xl bg-[#FFFFFF] border border-[#E2DDD4] px-3.5 py-2.5 text-sm text-[#18181B]">
+                            <option value="Play-Based Learning & EYLF">Play-Based Learning & EYLF</option>
+                            <option value="Enrolments & Centre Tours">Enrolments & Centre Tours</option>
+                            <option value="Educator & Community Spotlight">Educator & Community Spotlight</option>
+                            <option value="Parent Resources & CCS">Parent Resources & CCS</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-[#18181B] mb-1">Status</label>
+                        <select id="p-status" class="w-full rounded-xl bg-[#FFFFFF] border border-[#E2DDD4] px-3.5 py-2.5 text-sm text-[#18181B]">
+                            <option value="Scheduled">Scheduled</option>
+                            <option value="Draft">Draft</option>
+                            <option value="Published">Published</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block text-xs font-semibold text-[#18181B] mb-1">Post Headline & Hook</label>
+                    <input type="text" id="p-title" required placeholder="e.g., Bush Kinder & Nature Play Morning in the Gumtree Yard" class="w-full rounded-xl bg-[#FFFFFF] border border-[#E2DDD4] px-3.5 py-2.5 text-sm text-[#18181B]">
+                </div>
+
+                <div>
+                    <label class="block text-xs font-semibold text-[#18181B] mb-1">Caption & Family Call-to-Action</label>
+                    <textarea id="p-caption" rows="3" required placeholder="Write warm, engaging copy for local families with a clear Centre Tour booking or CCS enquiry CTA..." class="w-full rounded-xl bg-[#FFFFFF] border border-[#E2DDD4] p-3 text-sm text-[#18181B]"></textarea>
+                </div>
+
+                <div class="flex items-center justify-between pt-3 border-t border-[#E2DDD4]">
+                    <button type="button" id="delete-post-btn" onclick="handleDeletePost()" class="hidden px-3 py-2 rounded-xl text-xs font-semibold text-[#C86D51] hover:bg-[#C86D51]/10">Delete Post</button>
+                    <div class="flex items-center gap-2 ml-auto">
+                        <button type="button" onclick="closePostModal()" class="px-4 py-2 rounded-xl text-xs font-semibold text-[#57534E] hover:bg-[#EFECE6]">Cancel</button>
+                        <button type="submit" class="px-5 py-2.5 rounded-xl bg-[#3D6B58] text-[#FAF8F5] text-xs font-semibold hover:bg-[#315747] shadow-sm cursor-pointer">Save to Calendar</button>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Toast Notification Banner -->
+    <div id="toast" class="fixed bottom-5 right-5 z-50 transform translate-y-20 opacity-0 transition-all duration-300 bg-[#18181B] text-[#FAF8F5] px-4 py-3 rounded-xl shadow-lg flex items-center gap-2.5 text-xs sm:text-sm font-medium">
+        <i data-lucide="check-circle-2" class="w-4 h-4 text-[#4D7C64]"></i>
+        <span id="toast-message">Action completed</span>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- APPLICATION LOGIC & LIVE STATE MANAGEMENT                             -->
+    <!-- ===================================================================== -->
+    <script>
+        // --- 1. INITIAL STATE & SAMPLE DATA (AUSTRALIAN ECEC CENTRE FOCUS) ---
+        let currentPeriod = 'week'; // 'week' | 'month' | 'q4'
+        let currentPlatformFilter = 'all';
+        let currentCalendarView = 'grid';
+        let currentReportFormat = 'email'; // 'email' | 'teams'
+
+        // Period multipliers so switching timeframes dynamically recalculates realistic Australian centre numbers
+        const periodMultipliers = {
+            week: { label: 'This Week (7 Dec – 13 Dec)', mult: 1, roas: '4.6x', reachDelta: '+16.4%', engDelta: '+1.3%' },
+            month: { label: 'This Month (December 2026)', mult: 3.9, roas: '4.8x', reachDelta: '+24.1%', engDelta: '+1.7%' },
+            q4: { label: 'Term 4 Enrolment & Open Day Campaign', mult: 11.2, roas: '5.1x', reachDelta: '+36.0%', engDelta: '+2.2%' }
+        };
+
+        // Base weekly campaigns & posts for Wattle Grove Early Learning & Kinder
+        let campaignsData = [
+            {
+                id: 1,
+                title: '2027 Funded 4-Year-Old Kinder Enrolments Open (Meta Lead Ad)',
+                platform: 'Facebook',
+                type: 'Meta Lead Ad',
+                reach: 13400,
+                engagements: 860,
+                spend: 260,
+                enquiries: 22,
+                status: 'Active'
+            },
+            {
+                id: 2,
+                title: 'Bush Kinder & Nature Play Morning Highlights (EYLF Reel)',
+                platform: 'Instagram',
+                type: 'EYLF Reel',
+                reach: 11850,
+                engagements: 940,
+                spend: 0,
+                enquiries: 8,
+                status: 'Published'
+            },
+            {
+                id: 3,
+                title: 'Saturday Stay & Play Community Open Day + CCS Guide',
+                platform: 'Facebook',
+                type: 'Boosted Event',
+                reach: 9200,
+                engagements: 580,
+                spend: 190,
+                enquiries: 14,
+                status: 'Active'
+            },
+            {
+                id: 4,
+                title: 'Meet Our Lead Early Childhood Teacher — Kinder Room Tour',
+                platform: 'Instagram',
+                type: 'Meta Lead Ad',
+                reach: 5400,
+                engagements: 340,
+                spend: 130,
+                enquiries: 6,
+                status: 'Active'
+            },
+            {
+                id: 5,
+                title: 'Freshly Prepared Seasonal Kitchen Menu for Toddlers & Kinder',
+                platform: 'Instagram',
+                type: 'Organic Post',
+                reach: 2800,
+                engagements: 180,
+                spend: 0,
+                enquiries: 2,
+                status: 'Published'
+            }
+        ];
+
+        // 14-day schedule calendar items (Days 1..14 represent Mon 7 Dec to Sun 20 Dec)
+        const calendarDates = [
+            { day: 1, label: 'Mon 7' }, { day: 2, label: 'Tue 8' }, { day: 3, label: 'Wed 9' },
+            { day: 4, label: 'Thu 10' }, { day: 5, label: 'Fri 11' }, { day: 6, label: 'Sat 12' },
+            { day: 7, label: 'Sun 13' }, { day: 8, label: 'Mon 14' }, { day: 9, label: 'Tue 15' },
+            { day: 10, label: 'Wed 16' }, { day: 11, label: 'Thu 17' }, { day: 12, label: 'Fri 18' },
+            { day: 13, label: 'Sat 19' }, { day: 14, label: 'Sun 20' }
+        ];
+
+        let calendarPosts = [
+            {
+                id: 101,
+                day: 1,
+                platform: 'Instagram & Facebook',
+                pillar: 'Educator & Community Spotlight',
+                status: 'Published',
+                title: 'Meet Miss Sarah — Our 4-Year-Old Kinder Teacher',
+                caption: 'Warm welcomes every morning in the Banksia Room! Tap the link in bio to book a private family tour with Sarah for 2027.'
+            },
+            {
+                id: 102,
+                day: 2,
+                platform: 'Instagram',
+                pillar: 'Play-Based Learning & EYLF',
+                status: 'Published',
+                title: 'Sensory & STEM Water Play in the Toddler Yard (Reel)',
+                caption: 'Exploring buoyancy, pouring, and teamwork under the shade sails — aligned with EYLF Outcome 4: Children are confident and involved learners.'
+            },
+            {
+                id: 103,
+                day: 4,
+                platform: 'Facebook',
+                pillar: 'Parent Resources & CCS',
+                status: 'Scheduled',
+                title: 'Understanding Your 2027 Child Care Subsidy (CCS) Guide',
+                caption: 'Not sure how much CCS your family is eligible for? Download our simple parent breakdown or message our Centre Director for a personalised fee estimate.'
+            },
+            {
+                id: 104,
+                day: 5,
+                platform: 'Instagram & Facebook',
+                pillar: 'Enrolments & Centre Tours',
+                status: 'Scheduled',
+                title: 'Tomorrow: Saturday Stay & Play Community Open Morning',
+                caption: 'Join us from 9:30 AM – 11:30 AM for Bush Kinder sensory stations, barista coffee for parents, and guided Nursery, Toddler & Kinder tours!'
+            },
+            {
+                id: 105,
+                day: 6,
+                platform: 'Instagram',
+                pillar: 'Play-Based Learning & EYLF',
+                status: 'Scheduled',
+                title: 'Live Highlights: Bush Kinder & Native Garden Discovery',
+                caption: 'Behind-the-scenes stories from our Saturday morning Stay & Play plus a Q&A sticker for 2027 Kindergarten enrolment questions.'
+            },
+            {
+                id: 106,
+                day: 9,
+                platform: 'Facebook',
+                pillar: 'Educator & Community Spotlight',
+                status: 'Draft',
+                title: 'Local Council Library Storytime Excursion Recap',
+                caption: 'Our 3-Year-Old Joey Room children loved walking down to the local library for songs, stories, and borrowing books for our reading corner.'
+            },
+            {
+                id: 107,
+                day: 11,
+                platform: 'Instagram & Facebook',
+                pillar: 'Enrolments & Centre Tours',
+                status: 'Scheduled',
+                title: 'Limited 2027 Nursery & Long Day Care Places Remaining',
+                caption: 'Looking for nurturing early childhood education and care close to home? Book a weekday tour before our holiday closure.'
+            }
+        ];
+
+        let engagementChartInstance = null;
+        let adsFunnelChartInstance = null;
+
+        // --- 2. INITIALIZATION ---
+        window.addEventListener('DOMContentLoaded', () => {
+            lucide.createIcons();
+            initCharts();
+            refreshAllViews();
+        });
+
+        function refreshAllViews() {
+            updateKPIs();
+            updateCharts();
+            renderCampaignsTable();
+            renderCalendar();
+            generateReportSnapshot();
+        }
+
+        // --- 3. TAB NAVIGATION ---
+        function switchTab(tabName) {
+            ['overview', 'calendar', 'reports'].forEach(t => {
+                const view = document.getElementById(`view-${t}`);
+                const btn = document.getElementById(`tab-${t}`);
+                if (t === tabName) {
+                    view.classList.remove('hidden');
+                    btn.classList.add('bg-[#18181B]', 'text-[#FAF8F5]', 'shadow-sm', 'font-semibold');
+                    btn.classList.remove('text-[#57534E]', 'font-medium');
+                } else {
+                    view.classList.add('hidden');
+                    btn.classList.remove('bg-[#18181B]', 'text-[#FAF8F5]', 'shadow-sm', 'font-semibold');
+                    btn.classList.add('text-[#57534E]', 'font-medium');
+                }
+            });
+            if (tabName === 'reports') {
+                generateReportSnapshot();
+            }
+            lucide.createIcons();
+        }
+
+        // --- 4. KPI & PERFORMANCE CALCULATIONS ---
+        function setPeriod(period) {
+            currentPeriod = period;
+            ['week', 'month', 'q4'].forEach(p => {
+                const btn = document.getElementById(`period-${p}`);
+                if (p === period) {
+                    btn.classList.add('bg-[#18181B]', 'text-[#FAF8F5]', 'font-semibold');
+                    btn.classList.remove('text-[#57534E]', 'font-medium');
+                } else {
+                    btn.classList.remove('bg-[#18181B]', 'text-[#FAF8F5]', 'font-semibold');
+                    btn.classList.add('text-[#57534E]', 'font-medium');
+                }
+            });
+            refreshAllViews();
+        }
+
+        function computeAggregatedMetrics() {
+            const mult = periodMultipliers[currentPeriod].mult;
+            let totalReach = 0;
+            let totalEngagements = 0;
+            let totalSpend = 0;
+            let totalEnquiries = 0;
+            let igReach = 0;
+            let fbReach = 0;
+
+            campaignsData.forEach(c => {
+                totalReach += c.reach;
+                totalEngagements += c.engagements;
+                totalSpend += c.spend;
+                totalEnquiries += c.enquiries;
+                if (c.platform === 'Instagram') igReach += c.reach;
+                if (c.platform === 'Facebook') fbReach += c.reach;
+            });
+
+            totalReach = Math.round(totalReach * mult);
+            totalEngagements = Math.round(totalEngagements * mult);
+            totalSpend = Math.round(totalSpend * mult);
+            totalEnquiries = Math.round(totalEnquiries * mult);
+            igReach = Math.round(igReach * mult);
+            fbReach = Math.round(fbReach * mult);
+
+            const engagementRate = totalReach > 0 ? ((totalEngagements / totalReach) * 100).toFixed(1) : '0.0';
+            const costPerEnquiry = totalEnquiries > 0 ? (totalSpend / totalEnquiries).toFixed(2) : '0.00';
+
+            return {
+                totalReach,
+                totalEngagements,
+                engagementRate,
+                totalSpend,
+                totalEnquiries,
+                costPerEnquiry,
+                igReach,
+                fbReach,
+                roas: periodMultipliers[currentPeriod].roas,
+                periodLabel: periodMultipliers[currentPeriod].label
+            };
+        }
+
+        function updateKPIs() {
+            const m = computeAggregatedMetrics();
+            const meta = periodMultipliers[currentPeriod];
+
+            document.getElementById('kpi-reach').textContent = m.totalReach.toLocaleString();
+            document.getElementById('kpi-reach-badge').textContent = meta.reachDelta;
+            document.getElementById('kpi-reach-sub').textContent = `${(m.igReach / 1000).toFixed(1)}k Instagram • ${(m.fbReach / 1000).toFixed(1)}k Facebook`;
+
+            document.getElementById('kpi-engagement').textContent = `${m.engagementRate}%`;
+            document.getElementById('kpi-eng-badge').textContent = meta.engDelta;
+            document.getElementById('kpi-eng-sub').textContent = `${m.totalEngagements.toLocaleString()} saves, shares & parent comments`;
+
+            document.getElementById('kpi-spend').textContent = `$${m.totalSpend.toLocaleString()} AUD`;
+            document.getElementById('kpi-roas').textContent = `${m.roas} Tour Value`;
+            document.getElementById('kpi-spend-sub').textContent = `${campaignsData.filter(c => c.spend > 0).length} active local Kinder & Nursery ads`;
+
+            document.getElementById('kpi-enquiries').textContent = m.totalEnquiries.toLocaleString();
+            document.getElementById('kpi-enq-cpe').textContent = `$${m.costPerEnquiry} AUD / Enq`;
+            const tourCount = Math.round(m.totalEnquiries * 0.56);
+            const ccsCount = Math.round(m.totalEnquiries * 0.29);
+            const callCount = Math.max(0, m.totalEnquiries - tourCount - ccsCount);
+            document.getElementById('kpi-enq-sub').textContent = `${tourCount} Centre Tours • ${ccsCount} CCS Forms • ${callCount} Calls`;
+        }
+
+        // --- 5. INTERACTIVE CHARTS (CHART.JS) ---
+        function initCharts() {
+            const commonFont = { family: "'Inter', sans-serif", size: 11 };
+            const gridColor = '#E2DDD4';
+            const tickColor = '#57534E';
+
+            // Chart 1: Organic Reach & Engagement
+            const ctx1 = document.getElementById('engagementChart').getContext('2d');
+            engagementChartInstance = new Chart(ctx1, {
+                type: 'bar',
+                data: {
+                    labels: ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'],
+                    datasets: [
+                        {
+                            label: 'Instagram Reach',
+                            data: [2800, 3200, 3000, 3600, 4100, 4900, 3200],
+                            backgroundColor: '#3D6B58',
+                            borderRadius: 6,
+                            barPercentage: 0.65
+                        },
+                        {
+                            label: 'Facebook Reach',
+                            data: [2100, 2400, 2300, 2700, 3100, 3300, 1950],
+                            backgroundColor: '#C86D51',
+                            borderRadius: 6,
+                            barPercentage: 0.65
+                        }
+                    ]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: { display: false },
+                        tooltip: {
+                            backgroundColor: '#18181B',
+                            titleFont: commonFont,
+                            bodyFont: commonFont,
+                            padding: 10,
+                            cornerRadius: 8
+                        }
+                    },
+                    scales: {
+                        x: { grid: { display: false }, ticks: { color: tickColor, font: commonFont } },
+                        y: { grid: { color: gridColor }, ticks: { color: tickColor, font: commonFont }, border: { display: false } }
+                    }
+                }
+            });
+
+            // Chart 2: Paid Ads Spend vs. Enquiries Generated
+            const ctx2 = document.getElementById('adsFunnelChart').getContext('2d');
+            adsFunnelChartInstance = new Chart(ctx2, {
+                type: 'line',
+                data: {
+                    labels: ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'],
+                    datasets: [
+                        {
+                            label: 'Enrolment Enquiries',
+                            data: [5, 7, 6, 8, 10, 11, 5],
+                            borderColor: '#3D6B58',
+                            backgroundColor: 'rgba(61, 107, 88, 0.12)',
+                            borderWidth: 2.5,
+                            fill: true,
+                            tension: 0.35,
+                            pointBackgroundColor: '#3D6B58',
+                            pointRadius: 4,
+                            yAxisID: 'y'
+                        },
+                        {
+                            label: 'Ad Spend ($ AUD)',
+                            data: [65, 75, 70, 85, 100, 115, 70],
+                            borderColor: '#B47B2B',
+                            backgroundColor: 'transparent',
+                            borderWidth: 2,
+                            borderDash: [5, 5],
+                            tension: 0.35,
+                            pointBackgroundColor: '#B47B2B',
+                            pointRadius: 3,
+                            yAxisID: 'y1'
+                        }
+                    ]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    interaction: { mode: 'index', intersect: false },
+                    plugins: {
+                        legend: { display: false },
+                        tooltip: {
+                            backgroundColor: '#18181B',
+                            titleFont: commonFont,
+                            bodyFont: commonFont,
+                            padding: 10,
+                            cornerRadius: 8
+                        }
+                    },
+                    scales: {
+                        x: { grid: { display: false }, ticks: { color: tickColor, font: commonFont } },
+                        y: {
+                            type: 'linear',
+                            position: 'left',
+                            grid: { color: gridColor },
+                            ticks: { color: '#3D6B58', font: commonFont },
+                            border: { display: false }
+                        },
+                        y1: {
+                            type: 'linear',
+                            position: 'right',
+                            grid: { drawOnChartArea: false },
+                            ticks: { color: '#B47B2B', font: commonFont, callback: v => '$' + v + ' AUD' },
+                            border: { display: false }
+                        }
+                    }
+                }
+            });
+        }
+
+        function updateCharts() {
+            if (!engagementChartInstance || !adsFunnelChartInstance) return;
+            const m = computeAggregatedMetrics();
+            const scale = periodMultipliers[currentPeriod].mult;
+
+            // Distribute totals cleanly across the 7 chart points
+            const weights = [0.11, 0.13, 0.12, 0.15, 0.17, 0.19, 0.13];
+            engagementChartInstance.data.datasets[0].data = weights.map(w => Math.round(m.igReach * w));
+            engagementChartInstance.data.datasets[1].data = weights.map(w => Math.round(m.fbReach * w));
+            engagementChartInstance.update();
+
+            adsFunnelChartInstance.data.datasets[0].data = weights.map(w => Math.max(1, Math.round(m.totalEnquiries * w)));
+            adsFunnelChartInstance.data.datasets[1].data = weights.map(w => Math.round(m.totalSpend * w));
+            adsFunnelChartInstance.update();
+        }
+
+        // --- 6. CAMPAIGN TABLE & LOGGING MODAL ---
+        function filterCampaigns(platform) {
+            currentPlatformFilter = platform;
+            ['all', 'Instagram', 'Facebook'].forEach(p => {
+                const btn = document.getElementById(`filter-${p}`);
+                if (p === platform) {
+                    btn.classList.add('bg-[#18181B]', 'text-[#FAF8F5]', 'font-semibold');
+                    btn.classList.remove('text-[#57534E]', 'font-medium');
+                } else {
+                    btn.classList.remove('bg-[#18181B]', 'text-[#FAF8F5]', 'font-semibold');
+                    btn.classList.add('text-[#57534E]', 'font-medium');
+                }
+            });
+            renderCampaignsTable();
+        }
+
+        function renderCampaignsTable() {
+            const tbody = document.getElementById('campaigns-table-body');
+            const mult = periodMultipliers[currentPeriod].mult;
+            const filtered = currentPlatformFilter === 'all'
+                ? campaignsData
+                : campaignsData.filter(c => c.platform === currentPlatformFilter);
+
+            tbody.innerHTML = filtered.map(c => {
+                const reach = Math.round(c.reach * mult);
+                const eng = Math.round(c.engagements * mult);
+                const engRate = reach > 0 ? ((eng / reach) * 100).toFixed(1) : '0.0';
+                const spend = Math.round(c.spend * mult);
+                const enquiries = Math.round(c.enquiries * mult);
+
+                const platformBadge = c.platform === 'Instagram'
+                    ? `<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-medium bg-[#C86D51]/12 text-[#C86D51]">Instagram</span>`
+                    : `<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-medium bg-[#3B6998]/12 text-[#3B6998]">Facebook</span>`;
+
+                const statusBadge = c.status === 'Active'
+                    ? `<span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-semibold bg-[#3D6B58]/15 text-[#3D6B58]">● Active</span>`
+                    : `<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-[#E2DDD4] text-[#57534E]">${c.status}</span>`;
+
+                return `
+                    <tr class="hover:bg-[#FFFFFF]/80 transition">
+                        <td class="py-3.5 px-5 font-semibold text-[#18181B]">${c.title}</td>
+                        <td class="py-3.5 px-4">${platformBadge}</td>
+                        <td class="py-3.5 px-4 text-xs text-[#57534E]">${c.type}</td>
+                        <td class="py-3.5 px-4 text-right font-medium text-[#18181B]">${reach.toLocaleString()}</td>
+                        <td class="py-3.5 px-4 text-right text-[#18181B]">${eng.toLocaleString()} <span class="text-xs text-[#57534E]">(${engRate}%)</span></td>
+                        <td class="py-3.5 px-4 text-right font-medium text-[#18181B]">${spend > 0 ? '$' + spend.toLocaleString() + ' AUD' : 'Organic'}</td>
+                        <td class="py-3.5 px-4 text-right font-bold text-[#3D6B58]">+${enquiries}</td>
+                        <td class="py-3.5 px-5 text-right">${statusBadge}</td>
+                    </tr>
+                `;
+            }).join('');
+        }
+
+        function openMetricModal() {
+            const modal = document.getElementById('metric-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeMetricModal() {
+            const modal = document.getElementById('metric-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        function handleAddCampaignMetric(e) {
+            e.preventDefault();
+            const newEntry = {
+                id: Date.now(),
+                title: document.getElementById('m-title').value.trim(),
+                platform: document.getElementById('m-platform').value,
+                type: document.getElementById('m-type').value,
+                reach: parseInt(document.getElementById('m-reach').value, 10) || 0,
+                engagements: parseInt(document.getElementById('m-engagements').value, 10) || 0,
+                spend: parseInt(document.getElementById('m-spend').value, 10) || 0,
+                enquiries: parseInt(document.getElementById('m-enquiries').value, 10) || 0,
+                status: 'Active'
+            };
+
+            campaignsData.unshift(newEntry);
+            document.getElementById('metric-form').reset();
+            closeMetricModal();
+            refreshAllViews();
+            showToast('Campaign metric logged & dashboard synced');
+        }
+
+        // --- 7. SOCIAL MEDIA & CONTENT CALENDAR ---
+        function setCalendarView(view) {
+            currentCalendarView = view;
+            const gridEl = document.getElementById('calendar-grid-container');
+            const listEl = document.getElementById('calendar-list-container');
+            const btnGrid = document.getElementById('cal-view-grid');
+            const btnList = document.getElementById('cal-view-list');
+
+            if (view === 'grid') {
+                gridEl.classList.remove('hidden');
+                listEl.classList.add('hidden');
+                btnGrid.classList.add('bg-[#18181B]', 'text-[#FAF8F5]', 'font-semibold');
+                btnGrid.classList.remove('text-[#57534E]', 'font-medium');
+                btnList.classList.remove('bg-[#18181B]', 'text-[#FAF8F5]', 'font-semibold');
+                btnList.classList.add('text-[#57534E]', 'font-medium');
+            } else {
+                gridEl.classList.add('hidden');
+                listEl.classList.remove('hidden');
+                btnList.classList.add('bg-[#18181B]', 'text-[#FAF8F5]', 'font-semibold');
+                btnList.classList.remove('text-[#57534E]', 'font-medium');
+                btnGrid.classList.remove('bg-[#18181B]', 'text-[#FAF8F5]', 'font-semibold');
+                btnGrid.classList.add('text-[#57534E]', 'font-medium');
+            }
+        }
+
+        function renderCalendar() {
+            const scheduledCount = calendarPosts.filter(p => p.status === 'Scheduled').length;
+            const publishedCount = calendarPosts.filter(p => p.status === 'Published').length;
+            document.getElementById('cal-stat-scheduled').textContent = `${scheduledCount} Posts`;
+            document.getElementById('cal-stat-published').textContent = `${publishedCount} Posts`;
+
+            // Render 14-day Grid
+            const gridContainer = document.getElementById('calendar-days-grid');
+            gridContainer.innerHTML = calendarDates.map(d => {
+                const postsForDay = calendarPosts.filter(p => p.day === d.day);
+                const cardsHtml = postsForDay.map(p => {
+                    const dotColor = p.status === 'Published' ? 'bg-[#3D6B58]' : (p.status === 'Scheduled' ? 'bg-[#B47B2B]' : 'bg-[#78716C]');
+                    const platShort = p.platform.includes('&') ? 'IG + FB' : (p.platform === 'Instagram' ? 'IG' : 'FB');
+                    return `
+                        <div onclick="openPostModal(${p.id})" class="p-2.5 rounded-xl bg-[#FFFFFF] border border-[#E2DDD4] hover:border-[#3D6B58] transition cursor-pointer shadow-2xs space-y-1.5">
+                            <div class="flex items-center justify-between gap-1">
+                                <span class="text-[10px] font-bold uppercase tracking-wider text-[#57534E]">${platShort}</span>
+                                <span class="w-2 h-2 rounded-full ${dotColor}" title="${p.status}"></span>
+                            </div>
+                            <p class="text-xs font-semibold text-[#18181B] leading-snug line-clamp-2">${p.title}</p>
+                            <span class="inline-block text-[10px] px-1.5 py-0.5 rounded bg-[#EFECE6] text-[#57534E] line-clamp-1">${p.pillar}</span>
+                        </div>
+                    `;
+                }).join('');
+
+                return `
+                    <div class="min-h-[132px] p-2.5 rounded-xl bg-[#F7F5F0]/80 border border-[#E2DDD4] flex flex-col justify-between gap-2">
+                        <div class="flex items-center justify-between">
+                            <span class="text-xs font-bold text-[#57534E]">${d.label}</span>
+                            <button onclick="openPostModal(null, ${d.day})" class="text-[#57534E] hover:text-[#18181B] p-0.5 rounded" title="Add post on ${d.label}">
+                                <i data-lucide="plus" class="w-3.5 h-3.5"></i>
+                            </button>
+                        </div>
+                        <div class="space-y-2 flex-1">
+                            ${cardsHtml}
+                        </div>
+                    </div>
+                `;
+            }).join('');
+
+            // Render List View
+            const listContainer = document.getElementById('calendar-list-items');
+            const sortedPosts = [...calendarPosts].sort((a, b) => a.day - b.day);
+            listContainer.innerHTML = sortedPosts.map(p => {
+                const dateObj = calendarDates.find(d => d.day === p.day) || { label: `Day ${p.day}` };
+                const statusStyle = p.status === 'Published'
+                    ? 'bg-[#3D6B58]/15 text-[#3D6B58]'
+                    : (p.status === 'Scheduled' ? 'bg-[#B47B2B]/15 text-[#B47B2B]' : 'bg-[#E2DDD4] text-[#57534E]');
+
+                return `
+                    <div onclick="openPostModal(${p.id})" class="p-5 hover:bg-[#FFFFFF]/80 transition cursor-pointer flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                        <div class="space-y-1 max-w-2xl">
+                            <div class="flex flex-wrap items-center gap-2">
+                                <span class="text-xs font-bold text-[#18181B] bg-[#FFFFFF] px-2.5 py-0.5 rounded-lg border border-[#E2DDD4]">${dateObj.label.split(' ')[1]} Dec</span>
+                                <span class="text-xs font-semibold text-[#C86D51]">${p.platform}</span>
+                                <span class="text-xs text-[#57534E]">• ${p.pillar}</span>
+                            </div>
+                            <h4 class="text-sm font-bold text-[#18181B]">${p.title}</h4>
+                            <p class="text-xs text-[#57534E]">${p.caption}</p>
+                        </div>
+                        <div class="flex items-center gap-3 self-start sm:self-center">
+                            <span class="px-3 py-1 rounded-full text-xs font-semibold ${statusStyle}">${p.status}</span>
+                            <i data-lucide="chevron-right" class="w-4 h-4 text-[#57534E]"></i>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+
+            lucide.createIcons();
+        }
+
+        function openPostModal(postId = null, defaultDay = 3) {
+            const modal = document.getElementById('post-modal');
+            const deleteBtn = document.getElementById('delete-post-btn');
+            const titleEl = document.getElementById('post-modal-title');
+
+            if (postId) {
+                const post = calendarPosts.find(p => p.id === postId);
+                if (!post) return;
+                titleEl.textContent = 'Edit Scheduled Family Post';
+                document.getElementById('p-id').value = post.id;
+                document.getElementById('p-day').value = post.day;
+                document.getElementById('p-platform').value = post.platform;
+                document.getElementById('p-pillar').value = post.pillar;
+                document.getElementById('p-status').value = post.status;
+                document.getElementById('p-title').value = post.title;
+                document.getElementById('p-caption').value = post.caption;
+                deleteBtn.classList.remove('hidden');
+            } else {
+                titleEl.textContent = 'Schedule Local Family Post';
+                document.getElementById('post-form').reset();
+                document.getElementById('p-id').value = '';
+                document.getElementById('p-day').value = defaultDay;
+                deleteBtn.classList.add('hidden');
+            }
+
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closePostModal() {
+            const modal = document.getElementById('post-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        function handleSaveCalendarPost(e) {
+            e.preventDefault();
+            const idVal = document.getElementById('p-id').value;
+            const postObj = {
+                id: idVal ? parseInt(idVal, 10) : Date.now(),
+                day: parseInt(document.getElementById('p-day').value, 10),
+                platform: document.getElementById('p-platform').value,
+                pillar: document.getElementById('p-pillar').value,
+                status: document.getElementById('p-status').value,
+                title: document.getElementById('p-title').value.trim(),
+                caption: document.getElementById('p-caption').value.trim()
+            };
+
+            if (idVal) {
+                const idx = calendarPosts.findIndex(p => p.id === postObj.id);
+                if (idx !== -1) calendarPosts[idx] = postObj;
+                showToast('Scheduled post updated');
+            } else {
+                calendarPosts.push(postObj);
+                showToast('New post added to local family calendar');
+            }
+
+            closePostModal();
+            renderCalendar();
+            generateReportSnapshot();
+        }
+
+        function handleDeletePost() {
+            const idVal = parseInt(document.getElementById('p-id').value, 10);
+            calendarPosts = calendarPosts.filter(p => p.id !== idVal);
+            closePostModal();
+            renderCalendar();
+            generateReportSnapshot();
+            showToast('Post removed from calendar');
+        }
+
+        // --- 8. AUTOMATED REPORT BUILDER & MANAGEMENT SYNC ---
+        function setReportFormat(fmt) {
+            currentReportFormat = fmt;
+            const btnEmail = document.getElementById('fmt-email');
+            const btnTeams = document.getElementById('fmt-teams');
+            const headerTitle = document.getElementById('preview-header-title');
+
+            if (fmt === 'email') {
+                btnEmail.classList.add('bg-[#18181B]', 'text-[#FAF8F5]', 'font-semibold');
+                btnEmail.classList.remove('bg-[#FAF8F5]', 'text-[#57534E]', 'border', 'border-[#E5E0D8]', 'font-medium');
+                btnTeams.classList.remove('bg-[#18181B]', 'text-[#FAF8F5]', 'font-semibold');
+                btnTeams.classList.add('bg-[#FAF8F5]', 'text-[#57534E]', 'border', 'border-[#E5E0D8]', 'font-medium');
+                headerTitle.textContent = 'Email Performance Snapshot Preview';
+            } else {
+                btnTeams.classList.add('bg-[#18181B]', 'text-[#FAF8F5]', 'font-semibold');
+                btnTeams.classList.remove('bg-[#FAF8F5]', 'text-[#57534E]', 'border', 'border-[#E5E0D8]', 'font-medium');
+                btnEmail.classList.remove('bg-[#18181B]', 'text-[#FAF8F5]', 'font-semibold');
+                btnEmail.classList.add('bg-[#FAF8F5]', 'text-[#57534E]', 'border', 'border-[#E5E0D8]', 'font-medium');
+                headerTitle.textContent = 'Microsoft Teams Channel Update Preview';
+            }
+            generateReportSnapshot();
+        }
+
+        function generateReportSnapshot(notify = false) {
+            const m = computeAggregatedMetrics();
+            const showContent = document.getElementById('chk-content').checked;
+            const showEngagement = document.getElementById('chk-engagement').checked;
+            const showAds = document.getElementById('chk-ads').checked;
+            const showEnquiries = document.getElementById('chk-enquiries').checked;
+            const showCalendar = document.getElementById('chk-calendar').checked;
+            const note = document.getElementById('manager-note').value.trim();
+
+            const topCampaign = [...campaignsData].sort((a, b) => b.enquiries - a.enquiries)[0];
+            const upcomingPosts = calendarPosts.filter(p => p.status === 'Scheduled').slice(0, 3);
+
+            const container = document.getElementById('report-preview-body');
+
+            if (currentReportFormat === 'email') {
+                container.innerHTML = `
+                    <div class="border-b border-[#E2DDD4] pb-4 space-y-1">
+                        <p class="text-xs font-semibold uppercase tracking-wider text-[#57534E]">Subject Line</p>
+                        <p class="text-base font-bold text-[#18181B]">Wattle Grove Early Learning & Kinder — Community Marketing & Enrolment Snapshot (${m.periodLabel})</p>
+                        <p class="text-xs text-[#57534E]">To: Centre Director & Operations Management • Prepared automatically via Wattle Grove Hub</p>
+                    </div>
+
+                    <p class="text-sm text-[#18181B]">Hi Centre Director & Management Team, here is our weekly performance summary across local Facebook & Instagram outreach, Meta enrolment campaigns, and family tour bookings for <strong>${m.periodLabel}</strong>:</p>
+
+                    <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 py-1">
+                        <div class="p-3 rounded-xl bg-[#EFECE6] border border-[#E2DDD4]">
+                            <p class="text-[11px] text-[#57534E]">Local Family Reach</p>
+                            <p class="text-lg font-bold text-[#18181B]">${m.totalReach.toLocaleString()}</p>
+                        </div>
+                        <div class="p-3 rounded-xl bg-[#EFECE6] border border-[#E2DDD4]">
+                            <p class="text-[11px] text-[#57534E]">Parent Engagement</p>
+                            <p class="text-lg font-bold text-[#18181B]">${m.engagementRate}%</p>
+                        </div>
+                        <div class="p-3 rounded-xl bg-[#EFECE6] border border-[#E2DDD4]">
+                            <p class="text-[11px] text-[#57534E]">Ad Spend (AUD)</p>
+                            <p class="text-lg font-bold text-[#18181B]">$${m.totalSpend.toLocaleString()} AUD</p>
+                        </div>
+                        <div class="p-3 rounded-xl bg-[#EFECE6] border border-[#E2DDD4]">
+                            <p class="text-[11px] text-[#57534E]">Enrolment Enquiries</p>
+                            <p class="text-lg font-bold text-[#3D6B58]">${m.totalEnquiries} Enquiries</p>
+                        </div>
+                    </div>
+
+                    <div class="space-y-4">
+                        ${showContent ? `
+                        <div>
+                            <h5 class="text-xs font-bold uppercase tracking-wider text-[#18181B]">1. Content Performance (Local Community Reach)</h5>
+                            <p class="text-sm text-[#57534E] mt-1">Reached <strong>${m.totalReach.toLocaleString()}</strong> local parents and families across Instagram (${m.igReach.toLocaleString()}) and Facebook (${m.fbReach.toLocaleString()}). Top-performing asset: <em>"${topCampaign ? topCampaign.title : '2027 Funded 4-Year-Old Kinder Enrolments Open'}"</em>.</p>
+                        </div>` : ''}
+
+                        ${showEngagement ? `
+                        <div>
+                            <h5 class="text-xs font-bold uppercase tracking-wider text-[#18181B]">2. Audience Engagement</h5>
+                            <p class="text-sm text-[#57534E] mt-1">Generated <strong>${m.totalEngagements.toLocaleString()}</strong> meaningful parent interactions (saves, shares, and comments) at a <strong>${m.engagementRate}% engagement rate</strong>, led by EYLF play-based learning reels, Bush Kinder highlights, and Child Care Subsidy (CCS) guides.</p>
+                        </div>` : ''}
+
+                        ${showAds ? `
+                        <div>
+                            <h5 class="text-xs font-bold uppercase tracking-wider text-[#18181B]">3. Advertising Results ($ AUD)</h5>
+                            <p class="text-sm text-[#57534E] mt-1">Total Meta Ads investment of <strong>$${m.totalSpend.toLocaleString()} AUD</strong> delivered a <strong>${m.roas} return in projected enrolment tour value</strong> across Nursery, Toddler, and Funded Kindergarten campaigns.</p>
+                        </div>` : ''}
+
+                        ${showEnquiries ? `
+                        <div>
+                            <h5 class="text-xs font-bold uppercase tracking-wider text-[#18181B]">4. Enquiry & Centre Tour Generation</h5>
+                            <p class="text-sm text-[#57534E] mt-1">Captured <strong>${m.totalEnquiries} qualified family enrolment enquiries</strong> (private Centre Tour bookings, Stay & Play Open Day RSVPs, and CCS fee enquiries) at an average <strong>$${m.costPerEnquiry} AUD cost per enquiry</strong>.</p>
+                        </div>` : ''}
+
+                        ${showCalendar ? `
+                        <div>
+                            <h5 class="text-xs font-bold uppercase tracking-wider text-[#18181B]">5. Upcoming Social Media & Calendar Focus</h5>
+                            <ul class="list-disc list-inside text-sm text-[#57534E] mt-1 space-y-1">
+                                ${upcomingPosts.length > 0 ? upcomingPosts.map(p => `<li><strong>${p.platform}:</strong> ${p.title} (${p.pillar})</li>`).join('') : '<li>All fortnightly local family posts published on schedule.</li>'}
+                            </ul>
+                        </div>` : ''}
+
+                        ${note ? `
+                        <div class="p-3.5 rounded-xl bg-[#EFECE6] border-l-4 border-[#3D6B58]">
+                            <p class="text-xs font-bold text-[#18181B]">Centre Director & Operations Note</p>
+                            <p class="text-xs text-[#57534E] mt-1">${note}</p>
+                        </div>` : ''}
+                    </div>
+                `;
+            } else {
+                // Microsoft Teams Structured Channel Post Format
+                container.innerHTML = `
+                    <div class="flex items-start gap-3 border-b border-[#E2DDD4] pb-4">
+                        <div class="w-9 h-9 rounded-xl bg-[#3D6B58] text-white flex items-center justify-center font-bold text-xs shrink-0">WG</div>
+                        <div>
+                            <div class="flex items-center gap-2">
+                                <span class="text-sm font-bold text-[#18181B]">Wattle Grove Early Learning & Kinder</span>
+                                <span class="text-[11px] px-2 py-0.5 rounded bg-[#E2DDD4] text-[#57534E]">Microsoft Teams Sync</span>
+                            </div>
+                            <p class="text-xs text-[#57534E] mt-0.5">🌿 <strong>Centre Marketing & Enrolment Snapshot (${m.periodLabel})</strong></p>
+                        </div>
+                    </div>
+
+                    <div class="space-y-3 text-sm text-[#18181B]">
+                        <p class="font-semibold">📊 Headline Centre Metrics:</p>
+                        <ul class="space-y-1 text-[#57534E] pl-2">
+                            <li>• <strong>Local Family Reach:</strong> ${m.totalReach.toLocaleString()} (IG: ${m.igReach.toLocaleString()} | FB: ${m.fbReach.toLocaleString()})</li>
+                            <li>• <strong>Parent Engagement:</strong> ${m.engagementRate}% (${m.totalEngagements.toLocaleString()} saves, shares & comments)</li>
+                            <li>• <strong>Meta Ad Spend:</strong> $${m.totalSpend.toLocaleString()} AUD • ${m.roas} Tour Value</li>
+                            <li>• <strong>Enrolment Enquiries & Tours:</strong> ${m.totalEnquiries} new family enquiries ($${m.costPerEnquiry} AUD / enquiry)</li>
+                        </ul>
+
+                        ${showContent || showEngagement ? `
+                        <p class="font-semibold pt-1">📣 Content & EYLF Engagement Highlights:</p>
+                        <ul class="space-y-1 text-[#57534E] pl-2">
+                            ${showContent ? `<li>• Top campaign: <strong>${topCampaign ? topCampaign.title : '2027 Funded 4-Year-Old Kinder Enrolments Open'}</strong> (${topCampaign ? topCampaign.enquiries : 22} enquiries).</li>` : ''}
+                            ${showEngagement ? `<li>• Strong local parent engagement on Bush Kinder nature play reels and CCS parent guides.</li>` : ''}
+                        </ul>` : ''}
+
+                        ${showAds || showEnquiries ? `
+                        <p class="font-semibold pt-1">🎯 Paid Ads & Enrolment Pipeline:</p>
+                        <ul class="space-y-1 text-[#57534E] pl-2">
+                            ${showAds ? `<li>• Active Facebook & Instagram enrolment campaigns maintaining ${m.roas} return.</li>` : ''}
+                            ${showEnquiries ? `<li>• ${m.totalEnquiries} family enquiries & centre tour requests routed to the Centre Director for follow-up.</li>` : ''}
+                        </ul>` : ''}
+
+                        ${showCalendar && upcomingPosts.length > 0 ? `
+                        <p class="font-semibold pt-1">🗓️ Next Up on the Family Social Calendar:</p>
+                        <ul class="space-y-1 text-[#57534E] pl-2">
+                            ${upcomingPosts.map(p => `<li>• [${p.platform}] ${p.title}</li>`).join('')}
+                        </ul>` : ''}
+
+                        ${note ? `
+                        <div class="p-3 rounded-xl bg-[#EFECE6] border border-[#E2DDD4] text-xs text-[#18181B]">
+                            <strong>💡 Action / Centre Note:</strong> ${note}
+                        </div>` : ''}
+                    </div>
+                `;
+            }
+
+            if (notify) {
+                showToast('Snapshot synced with latest centre metrics');
+            }
+        }
+
+        function copyReportText(target) {
+            const m = computeAggregatedMetrics();
+            const note = document.getElementById('manager-note').value.trim();
+            const topCampaign = [...campaignsData].sort((a, b) => b.enquiries - a.enquiries)[0];
+            const upcomingPosts = calendarPosts.filter(p => p.status === 'Scheduled').slice(0, 3);
+
+            let plainText = '';
+            if (target === 'email') {
+                plainText = `Subject: Wattle Grove Early Learning & Kinder — Marketing & Enrolment Snapshot (${m.periodLabel})\n\n` +
+                    `Hi Centre Director & Management Team,\n\n` +
+                    `Here is our performance summary for ${m.periodLabel}:\n\n` +
+                    `1. CONTENT PERFORMANCE\n` +
+                    `- Local Family Reach: ${m.totalReach.toLocaleString()} (Instagram: ${m.igReach.toLocaleString()} | Facebook: ${m.fbReach.toLocaleString()})\n` +
+                    `- Top Performing Post/Ad: ${topCampaign ? topCampaign.title : '2027 Funded 4-Year-Old Kinder Enrolments Open'}\n\n` +
+                    `2. AUDIENCE ENGAGEMENT\n` +
+                    `- Parent Engagement Rate: ${m.engagementRate}% (${m.totalEngagements.toLocaleString()} saves, shares & comments)\n\n` +
+                    `3. ADVERTISING RESULTS ($ AUD)\n` +
+                    `- Total Meta Ad Spend: $${m.totalSpend.toLocaleString()} AUD | Tour Value: ${m.roas}\n\n` +
+                    `4. ENROLMENT & TOUR GENERATION\n` +
+                    `- Total Enquiries & Tours Generated: ${m.totalEnquiries} ($${m.costPerEnquiry} AUD cost per enquiry)\n\n` +
+                    `5. UPCOMING CONTENT CALENDAR\n` +
+                    upcomingPosts.map(p => `- ${p.platform}: ${p.title} (${p.pillar})`).join('\n') +
+                    (note ? `\n\nCentre Director & Operations Note: ${note}` : '');
+            } else {
+                plainText = `🌿 **Wattle Grove Early Learning & Kinder — Marketing & Enrolment Snapshot (${m.periodLabel})**\n` +
+                    `• **Local Family Reach:** ${m.totalReach.toLocaleString()} (IG: ${m.igReach.toLocaleString()} | FB: ${m.fbReach.toLocaleString()})\n` +
+                    `• **Parent Engagement:** ${m.engagementRate}% (${m.totalEngagements.toLocaleString()} interactions)\n` +
+                    `• **Meta Ad Spend:** $${m.totalSpend.toLocaleString()} AUD (${m.roas} Tour Value)\n` +
+                    `• **Enrolment Enquiries & Tours:** ${m.totalEnquiries} new family leads ($${m.costPerEnquiry} AUD/enquiry)\n` +
+                    `• **Top Performer:** ${topCampaign ? topCampaign.title : '2027 Funded 4-Year-Old Kinder Enrolments Open'}\n` +
+                    (note ? `💡 **Note:** ${note}` : '');
+            }
+
+            // Clipboard copy using execCommand fallback for reliable iframe compatibility
+            const textarea = document.createElement('textarea');
+            textarea.value = plainText;
+            textarea.style.position = 'fixed';
+            textarea.style.opacity = '0';
+            document.body.appendChild(textarea);
+            textarea.select();
+            try {
+                document.execCommand('copy');
+                showToast(target === 'email' ? 'Copied Email Snapshot to clipboard!' : 'Copied Microsoft Teams digest to clipboard!');
+            } catch (err) {
+                showToast('Unable to copy automatically — please select text manually.');
+            }
+            document.body.removeChild(textarea);
+        }
+
+        // --- 9. TOAST NOTIFICATION ---
+        let toastTimeout = null;
+        function showToast(msg) {
+            const toast = document.getElementById('toast');
+            document.getElementById('toast-message').textContent = msg;
+            toast.classList.remove('translate-y-20', 'opacity-0');
+            if (toastTimeout) clearTimeout(toastTimeout);
+            toastTimeout = setTimeout(() => {
+                toast.classList.add('translate-y-20', 'opacity-0');
+            }, 3000);
+        }
+    </script>
+</body>
+</html>
